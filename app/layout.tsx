@@ -4,6 +4,7 @@ import Nav from "./(navigation)/navigation";
 import GlobalPlayer from "./components/Player/GlobalPlayer";
 import { getArtworks, getMusicList } from "@/common/comon";
 import { ArtworksProvider } from './providers/ArtworksProvider';
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/common/site";
 
 const inter = Inter({
   subsets: ["latin"], // 필요 subset 선택 (latin, latin-ext, etc.)
@@ -11,12 +12,23 @@ const inter = Inter({
   weight: '300',
 });
 
+// 검색 엔진과 공유 미리보기(카카오톡·인스타그램 등)에 알려 주는 정보
 export const metadata: Metadata = {
+  // 아래의 상대 주소들을 이 대표 주소에 이어 붙임
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: "%s | Joonhyeok Daniel Cho",
-    default: "Loading...."
+    template: `%s | ${SITE_NAME}`,
+    default: SITE_NAME, // 제목을 따로 정하지 않은 화면
   },
-  description: 'junvalentinecho 작품들을 소개합니다.'
+  description: SITE_DESCRIPTION,
+  // 화면마다의 대표 주소. 같은 화면이 여러 주소(예전 vercel.app 주소, ?id=… 가 붙은 주소)로 열려도 검색 엔진이 대표 주소 하나로 침
+  alternates: { canonical: './' },
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 import { Metadata } from "next";
