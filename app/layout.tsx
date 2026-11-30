@@ -26,6 +26,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   unstable_noStore();
 
   // 음악 목록을 못 받아와도 화면은 떠야 하므로, 그때는 빈 목록으로 플레이어만 비움
+  // 그림 목록: 방문자에게는 화면에 나오는 그림만 옴 (getArtworks가 거름)
   const [artworks, musicList] = await Promise.all([
     getArtworks(),
     getMusicList().catch((e) => { console.error(e); return []; }),

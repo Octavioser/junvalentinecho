@@ -211,7 +211,13 @@ const ArtworkPage = ({ artworks, musicList }: { artworks: Artwork[]; musicList: 
                 <div className={leftPanel}>
                     <div className={headerPanel}>
                         이미지 관리
-                        {tab === '2' && positionsDirty && <div className={styles.headerActions}><div className={styles.unsavedNote}>{PLACEMENT_LOCK_NOTE}</div></div>}
+                        <div className={styles.headerActions}>
+                            {tab === '2' && positionsDirty && <div className={styles.unsavedNote}>{PLACEMENT_LOCK_NOTE}</div>}
+                            {/* 로그아웃: 이 브라우저의 로그인 쿠키를 지우고 홈으로 (logout/route.ts) */}
+                            <form action="/hotshower-engineering/logout" method="post">
+                                <button className={addButton}>로그아웃</button>
+                            </form>
+                        </div>
                     </div>
                     <div className={tabBar}>
                         {TABS.map(({ header, value }, index) => (

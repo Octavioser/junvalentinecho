@@ -2,7 +2,8 @@
 import { Artwork, MusicBlob } from "@/types";
 import { put, del, head, list } from '@vercel/blob';
 import { updateTag, unstable_cache, unstable_noStore } from 'next/cache';
-import { assertAdmin } from './adminAuth';
+import { assertAdmin, isAdmin } from './adminAuth';
+import { publicArtworks } from './visibility';
 // export const api = async (apiUrl: string) => {
 //     try {
 //         const fetchdata = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/${apiUrl}`, {
@@ -124,13 +125,16 @@ export const writeList = async (artworkList: Artwork[]) => {
 };
 
 
-// 이미지 정보 데이터 가져오기 (공개 화면용: 저장소 조회를 캐시)
+// 이미지 정보 데이터 가져오기 (공개 화면용: 저장소 조회를 캐시).
+// 방문자에게는 화면에 나오는 그림만 돌려줌 (가려 둔 그룹, 아직 걸지 않은 그림은 뺌: common/visibility.ts). 로그인한 관리자는 전부 받음.
+// 화면 쪽(layout)이 아니라 여기서 거르는 이유: 이 파일의 함수는 브라우저에서 바로 부를 수도 있어서(서버 액션), 여기서 걸러야 빠져나갈 길이 없음
 export const getArtworks = async (): Promise<Artwork[]> => {
     unstable_noStore(); // 화면은 요청마다 새로 그림 (캐시하는 건 저장소 조회 결과뿐)
     const url = await cachedArtworkJsonUrl();
     if (!url) return [];
     // 파일을 못 읽어도(저장소 장애 등) 화면은 떠야 하므로 빈 전시장으로 보여 줌. 실패한 결과는 캐시에 남지 않아 다음 요청에 다시 읽음
-    return await cachedArtworkJson(url).catch((e) => { console.error(String(e)); return []; });
+    const all: Artwork[] = await cachedArtworkJson(url).catch((e) => { console.error(String(e)); return []; });
+    return (await isAdmin()) ? all : publicArtworks(all);
 };
 
 // 이미지 정보 데이터 가져오기 (관리자 화면용: 캐시 없이 저장소에서 바로)
