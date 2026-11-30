@@ -2,6 +2,7 @@ import "../styles/global.css";
 import { Inter } from "next/font/google";
 import Nav from "./(navigation)/navigation";
 import GlobalPlayer from "./components/Player/GlobalPlayer";
+import SiteAnalytics from "./components/SiteAnalytics/SiteAnalytics";
 import { getArtworks, getMusicList } from "@/common/comon";
 import { ArtworksProvider } from './providers/ArtworksProvider';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/common/site";
@@ -54,6 +55,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {/* 플레이어는 페이지 밖(레이아웃)에 둬야 다른 화면으로 옮겨도 노래가 이어짐 */}
           <GlobalPlayer musicList={musicList} />
         </div>
+        {/* 접속자 집계 (화면에는 아무것도 그리지 않음) */}
+        <SiteAnalytics />
       </body>
     </html>
   );
