@@ -4,6 +4,7 @@ import { put, del, head, list } from '@vercel/blob';
 import { updateTag, unstable_cache, unstable_noStore } from 'next/cache';
 import { assertAdmin, isAdmin } from './adminAuth';
 import { publicArtworks } from './visibility';
+import { hasMusicExtension } from './music';
 // export const api = async (apiUrl: string) => {
 //     try {
 //         const fetchdata = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/${apiUrl}`, {
@@ -184,10 +185,8 @@ const listMusicFiles = async (): Promise<{ tracks: MusicBlob[]; orderUrl: string
     // 해당 경로 파일들 가져오기
     const { blobs } = await list({ prefix: MUSIC_PREFIX });
 
-    const tracks = blobs.filter(blob =>
-        blob.pathname.endsWith('.mp3') ||
-        blob.pathname.endsWith('.wav')
-    ).map((e: any) => ({
+    // 음악 파일만 (업로드 검사와 같은 기준: 확장자의 대소문자를 가리지 않음)
+    const tracks = blobs.filter(blob => hasMusicExtension(blob.pathname)).map((e: any) => ({
         ...e,
         title: e.pathname.split('/')[1],
         id: e.url,

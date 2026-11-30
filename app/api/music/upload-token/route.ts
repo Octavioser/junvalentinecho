@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import { isAdmin } from '@/common/adminAuth';
+import { hasMusicExtension } from '@/common/music';
 
 export const runtime = 'nodejs'; // 안전빵
 
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
                 if (!(await isAdmin())) throw new Error('Unauthorized');
                 // 음악 폴더 바로 아래의 음악 파일로만 올릴 수 있음 (다른 폴더, 특히 그림 목록 파일이 있는 data/ 아래에 올리지 못하게)
                 const fileName = pathname.startsWith('music/') ? pathname.slice('music/'.length) : '';
-                if (!fileName || fileName.includes('/') || !/[.](mp3|wav)$/i.test(fileName)) throw new Error('Invalid path');
+                if (!fileName || fileName.includes('/') || !hasMusicExtension(fileName)) throw new Error('Invalid path');
                 // 업로드 제한/검증
                 return {
                     allowedContentTypes: ['audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav'],
