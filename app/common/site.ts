@@ -1,7 +1,8 @@
 // 사이트의 대표 주소·이름·소개 글. 검색 엔진에 알려 주는 정보(제목, 소개, 대표 주소, 사이트맵)에 씀.
 
 // 대표 주소: 산 도메인의 www 주소. (joonhyeokdaniel.com 으로 들어오면 Vercel이 이 주소로 넘김: Vercel의 Domains 설정)
-// 예전 주소(junvalentinecho.vercel.app)로도 사이트가 열리지만, 검색 엔진에는 이 주소 하나를 대표로 알림
+// 검색 엔진에는 이 주소 하나를 대표로 알림.
+// 예전 주소(junvalentinecho.vercel.app)는 Vercel의 Domains 목록에 들어 있을 때만 열림 (2026-12-02에 확인했을 때는 목록에서 빠져서 열리지 않았음)
 export const SITE_URL = "https://www.joonhyeokdaniel.com";
 
 export const SITE_NAME = "Joonhyeok Daniel Cho";

@@ -37,7 +37,10 @@ export const metadata: Metadata = {
 };
 
 // 아이콘 파일은 Next가 정해 둔 이름으로 app 폴더에 두면 저절로 연결됨:
-//  favicon.ico(브라우저 탭·즐겨찾기), icon.png(큰 파비콘·구글 검색 결과), apple-icon.png(아이폰 홈 화면)
+//  favicon.ico(브라우저 탭·즐겨찾기), icon.png(큰 파비콘·구글 검색 결과), apple-icon.png(아이폰 홈 화면),
+//  opengraph-image.png(주소를 카카오톡·인스타그램·문자에 붙였을 때 뜨는 그림. 1200×630, CHO 그림을 가운데에 놓고 좌우를 배경색으로 채운 것)
+// 아이폰은 즐겨찾기·책갈피 아이콘을 받을 때 화면에 적힌 주소가 아니라 정해진 주소(/apple-touch-icon.png,
+// /apple-touch-icon-precomposed.png)를 바로 찾기도 해서, 같은 그림을 public 폴더에 그 이름으로도 넣어 둠 (apple-icon.png를 바꾸면 그 둘도 같이 바꿀 것)
 // 모바일 브라우저의 주소창 색: 사이트 배경색과 같게
 export const viewport: Viewport = {
   themeColor: SITE_COLOR,
