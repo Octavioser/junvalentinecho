@@ -35,3 +35,57 @@
     align-items: center;
     transform: translateY(-10%);
 }
+
+/* 조작 안내: 처음 들어왔을 때 잠깐 보이는 글 (Gallery3D.tsx). 화면 아래 가운데, 하단 플레이어 바로 위.
+   천천히 나타났다가 사라짐. 누를 수 없게 해서(pointer-events: none) 뒤의 전시장 조작을 가로막지 않음 */
+.hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--player-height) + var(--sp) * 3);
+    padding: 0 calc(var(--sp) * 2);
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    /* 글씨 뒤로 그림이나 벽 모서리가 지나가도 읽히게, 글씨 둘레를 배경색으로 옅게 번지게 함 */
+    text-shadow: 0 0 6px rgba(253, 253, 253, 0.95), 0 0 12px rgba(253, 253, 253, 0.8);
+}
+
+.hintShown {
+    opacity: 1;
+}
+
+/* 안내 글 두 줄: 윗줄은 걷는 법, 아랫줄은 그 밖의 조작(옅게) */
+.hintMouse,
+.hintTouch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+/* 윗줄(걷는 법)은 눈에 띄게 조금 크게. 사이트의 다른 글씨는 11px */
+.hintMouse span:first-child,
+.hintTouch span:first-child {
+    font-size: 13px;
+}
+
+.hintMore {
+    opacity: 0.6;
+}
+
+/* 기기에 맞는 글만: 기본은 마우스용, 손가락으로 쓰는 기기(마우스 올리기가 없고 손가락처럼 굵은 입력)는 터치용 */
+.hintTouch {
+    display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .hintMouse {
+        display: none;
+    }
+
+    .hintTouch {
+        display: flex;
+    }
+}
