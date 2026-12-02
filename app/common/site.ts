@@ -6,5 +6,11 @@ export const SITE_URL = "https://www.joonhyeokdaniel.com";
 
 export const SITE_NAME = "Joonhyeok Daniel Cho";
 
+// 휴대폰 홈 화면에 추가했을 때 아이콘 밑에 나오는 이름
+export const SITE_SHORT_NAME = "CHO";
+
+// 사이트의 배경색(거의 흰색, styles/global.css의 body 배경과 같은 값). 모바일 브라우저의 주소창 색과 아이콘 배경에 씀
+export const SITE_COLOR = "#fdfdfd";
+
 // 검색 결과에서 제목 아래에 나오는 소개 글 (cv/bio의 작가 소개를 줄인 것)
 export const SITE_DESCRIPTION = "Joonhyeok Daniel Cho (b. 1997, Seoul) is a painter and musician based in Vienna. Paintings, installations, video and sound.";

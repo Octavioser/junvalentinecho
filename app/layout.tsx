@@ -5,7 +5,7 @@ import GlobalPlayer from "./components/Player/GlobalPlayer";
 import SiteAnalytics from "./components/SiteAnalytics/SiteAnalytics";
 import { getArtworks, getMusicList } from "@/common/comon";
 import { ArtworksProvider } from './providers/ArtworksProvider';
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/common/site";
+import { SITE_URL, SITE_NAME, SITE_SHORT_NAME, SITE_DESCRIPTION, SITE_COLOR } from "@/common/site";
 
 const inter = Inter({
   subsets: ["latin"], // 필요 subset 선택 (latin, latin-ext, etc.)
@@ -30,9 +30,20 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
   },
+  // 아이폰에서 "홈 화면에 추가"할 때 아이콘 밑에 나오는 이름 (안드로이드는 app/manifest.ts의 short_name).
+  // capable: false = 홈 화면 아이콘을 눌러도 평소처럼 브라우저에서 열림 (app/manifest.ts의 display 'browser'와 같은 뜻.
+  // 적지 않으면 Next가 "앱처럼 주소창 없이 열기" 표시를 붙임)
+  appleWebApp: { title: SITE_SHORT_NAME, capable: false },
 };
 
-import { Metadata } from "next";
+// 아이콘 파일은 Next가 정해 둔 이름으로 app 폴더에 두면 저절로 연결됨:
+//  favicon.ico(브라우저 탭·즐겨찾기), icon.png(큰 파비콘·구글 검색 결과), apple-icon.png(아이폰 홈 화면)
+// 모바일 브라우저의 주소창 색: 사이트 배경색과 같게
+export const viewport: Viewport = {
+  themeColor: SITE_COLOR,
+};
+
+import { Metadata, Viewport } from "next";
 import { unstable_noStore } from "next/cache";
 export default async function RootLayout({ children }: { children: React.ReactNode; }) {
   // 화면은 요청마다 새로 그림. 빌드할 때 미리 그려 보는 단계는 여기서 멈추므로, 배포할 때마다 저장소를 조회하지 않음
