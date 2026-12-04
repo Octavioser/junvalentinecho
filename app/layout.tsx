@@ -34,13 +34,22 @@ export const metadata: Metadata = {
   // capable: false = 홈 화면 아이콘을 눌러도 평소처럼 브라우저에서 열림 (app/manifest.ts의 display 'browser'와 같은 뜻.
   // 적지 않으면 Next가 "앱처럼 주소창 없이 열기" 표시를 붙임)
   appleWebApp: { title: SITE_SHORT_NAME, capable: false },
+  // 아이폰용 아이콘(즐겨찾기·홈 화면). 파일 이름에 판 번호(v2)를 붙여 둠:
+  // 사파리는 아이콘을 주소별로 오래 기억해서, 같은 주소로는 그림을 바꿔도(없다가 생겨도) 다시 받아 가지 않음.
+  // 아이콘을 바꿀 때는 public 폴더의 파일 이름과 여기 주소의 번호를 같이 올릴 것 (v3, v4 …)
+  // (icons를 여기서 직접 적으면 Next가 app/icon.png를 저절로 연결해 주지 않아서, 큰 파비콘도 같이 적음. favicon.ico는 그대로 저절로 연결됨)
+  icons: {
+    icon: [{ url: '/icon.png', sizes: '192x192', type: 'image/png' }],
+    apple: [{ url: '/apple-touch-icon-v2.png', sizes: '180x180', type: 'image/png' }],
+  },
 };
 
 // 아이콘 파일은 Next가 정해 둔 이름으로 app 폴더에 두면 저절로 연결됨:
-//  favicon.ico(브라우저 탭·즐겨찾기), icon.png(큰 파비콘·구글 검색 결과), apple-icon.png(아이폰 홈 화면),
+//  favicon.ico(브라우저 탭), icon.png(큰 파비콘·구글 검색 결과),
 //  opengraph-image.png(주소를 카카오톡·인스타그램·문자에 붙였을 때 뜨는 그림. 1200×630, CHO 그림을 가운데에 놓고 좌우를 배경색으로 채운 것)
-// 아이폰은 즐겨찾기·책갈피 아이콘을 받을 때 화면에 적힌 주소가 아니라 정해진 주소(/apple-touch-icon.png,
-// /apple-touch-icon-precomposed.png)를 바로 찾기도 해서, 같은 그림을 public 폴더에 그 이름으로도 넣어 둠 (apple-icon.png를 바꾸면 그 둘도 같이 바꿀 것)
+// 아이폰용 아이콘은 위의 icons.apple (public/apple-touch-icon-v2.png).
+// 아이폰은 화면에 적힌 주소가 아니라 정해진 주소(/apple-touch-icon.png, /apple-touch-icon-precomposed.png)를 바로 찾기도 해서,
+// 같은 그림을 public 폴더에 그 이름으로도 넣어 둠 (아이콘을 바꾸면 그 둘도 같이 바꿀 것)
 // 모바일 브라우저의 주소창 색: 사이트 배경색과 같게
 export const viewport: Viewport = {
   themeColor: SITE_COLOR,
